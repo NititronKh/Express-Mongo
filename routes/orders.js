@@ -6,8 +6,13 @@ const Product = require('../models/product_model'); // สมมติมี sch
 
 // ดึง order ทั้งหมด
 router.get('/', auth, async (req, res) => {
-  const orders = await Order.find();
-  res.json(orders);
+  try {
+    const orders = await Order.find({ userId: req.user.id });
+    res.json(orders);
+    
+  } catch(err) {
+    res.status(500).json({ message: err.message });
+  }
 });
 
 router.post('/', auth, async (req, res) => {

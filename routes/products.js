@@ -8,18 +8,15 @@ const mongoose = require('mongoose');
 
 router.use(auth);
 
-// เพิ่ม product
 router.post('/', async (req, res) => {
   try {
     const product = new Product(req.body);
     await product.save();
-    res.json({ success: true, message: 'Product added', data: product });
     res.status(201).json({ success: true, message: 'Product created', data: product });
   } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
+    res.status(401).json({ success: false, message: err.message });
   }
 });
-
 router.put('/:id', async (req, res) => {
   try {
     const { id } = req.params;

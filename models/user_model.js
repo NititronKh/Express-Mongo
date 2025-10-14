@@ -3,8 +3,8 @@ const { Schema } = mongoose;
 
 const userSchema = new Schema({
     email: { type: String, unique: true, required: true },
-    role: { type: Boolean, required: true },     // ต้องส่งค่า
-    status: { type: Boolean, required: true },   // ต้องส่งค่า
+    role: { type: Boolean, required: true },    
+    status: { type: Boolean, required: true },   
     password: { type: String, required: true },
     name: { type: String, required: true },
     age: { type: Number }

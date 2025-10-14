@@ -4,7 +4,7 @@ module.exports = function(req, res, next) {
   const authHeader = req.headers.authorization;
 
   // ไม่มี token
-  if (!authHeader) return res.status(401).json({ message: 'Access denied. No token provided.' });
+  if (!authHeader) return res.status(400).json({ message: 'Access denied. No token provided.' });
 
   const token = authHeader.split(' ')[1]; // รูปแบบ Bearer <token>
 
@@ -13,6 +13,6 @@ module.exports = function(req, res, next) {
     req.user = decoded; // เก็บข้อมูล user ใน req.user
     next();
   } catch (err) {
-    res.status(400).json({ message: 'Invalid token' });
+    res.status(401).json({ message: 'Invalid token' });
   }
 };
